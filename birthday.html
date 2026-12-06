@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#ffc1df,#d9b5ff,#a98bff);
+  color: #71356e;
+  min-height: 100vh;
+  padding: 20px 12px;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  background: #fff9ff;
+  border-radius: 25px;
+  padding: 25px 18px;
+  text-align: center;
+  box-shadow: 0 10px 35px #71356e35;
+}
+
+h1 {
+  color: #a12d83;
+  font-size: 36px;
+  margin: 18px 0;
+}
+
+h2 {
+  color: #984ba7;
+  margin: 15px 0;
+}
+
+p {
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.page {
+  display: none;
+  min-height: 420px;
+  padding: 20px 5px;
+}
+
+.page.active {
+  display: block;
+}
+
+.emoji {
+  font-size: 85px;
+  margin: 25px 0;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 22px;
+  margin: 8px 4px;
+  background: linear-gradient(90deg,#ec5aa7,#9b55d8);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.navigation {
+  border-top: 1px solid #edc9e8;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.photo-placeholder {
+  min-height: 125px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#ffd5ea,#dfc7ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+}
+
+.letter {
+  background: #fff0f8;
+  padding: 25px 18px;
+  border-radius: 18px;
+  line-height: 2;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.gift {
+  font-size: 100px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.gift:hover {
+  transform: scale(1.12);
+}
+
+#giftMessage {
+  display: none;
+  background: #fff0f8;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+audio {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.small {
+  font-size: 13px;
+  color: #986d95;
+}
+
+@media(max-width:400px) {
+  h1 {
+    font-size: 29px;
+  }
+
+  .container {
+    padding: 20px 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p>✨ A DAY MADE JUST FOR YOU ✨</p>
+
+  <!-- PAGE 1: WELCOME -->
+  <section class="page active" id="page1">
+
+    <div class="emoji">💗</div>
+
+    <h1>Happy Birthday!</h1>
+    <h2>To Someone Special 🎂</h2>
+
+    <p>
+      Today is your special day. May your life always
+      be filled with love, laughter and happiness.
+    </p>
+
+    <button onclick="showPage(2)">
+      Start Your Surprise ❤️
+    </button>
+
+  </section>
+
+  <!-- PAGE 2: CELEBRATION -->
+  <section class="page" id="page2">
+
+    <div class="emoji">🎂</div>
+
+    <h1>Let's Celebrate!</h1>
+
+    <p>
+      Make a wish, close your eyes and imagine
+      all your dreams coming true.
+    </p>
+
+    <div class="emoji">🎉 🎊 🥳</div>
+
+    <button onclick="showPage(3)">
+      See Our Memories 📸
+    </button>
+
+  </section>
+
+  <!-- PAGE 3: PHOTO GALLERY -->
+  <section class="page" id="page3">
+
+    <h1>Our Beautiful Memories</h1>
+
+    <p>Every picture has a special story. 💕</p>
+
+    <div class="gallery">
+
+      <div class="photo-placeholder">📷</div>
+      <div class="photo-placeholder">📷</div>
+      <div class="photo-placeholder">📷</div>
+      <div class="photo-placeholder">📷</div>
+
+    </div>
+
+    <p class="small">
+      Our real photos will be added here in the next step.
+    </p>
+
+    <button onclick="showPage(4)">
+      Read My Letter 💌
+    </button>
+
+  </section>
+
+  <!-- PAGE 4: LETTER -->
+  <section class="page" id="page4">
+
+    <div class="emoji">💌</div>
+
+    <h1>A Letter For You</h1>
+
+    <div class="letter">
+
+      Dear Special Person,<br><br>
+
+      You are someone who makes life more beautiful.
+      I hope your birthday brings you countless reasons
+      to smile and unforgettable memories.<br><br>
+
+      Thank you for being such a wonderful part of
+      my life. May all your dreams come true.<br><br>
+
+      With lots of love ❤️
+
+    </div>
+
+    <button onclick="showPage(5)">
+      Open Your Gift 🎁
+    </button>
+
+  </section>
+
+  <!-- PAGE 5: GIFT -->
+  <section class="page" id="page5">
+
+    <h1>A Little Surprise!</h1>
+
+    <p>Tap the gift box to reveal your surprise.</p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <div id="giftMessage">
+
+      <h2>Surprise! 💖</h2>
+
+      <p>
+        Your biggest gift is all the love and happiness
+        you deserve. Keep smiling always!
+      </p>
+
+    </div>
+
+    <button onclick="showPage(6)">
+      Final Surprise ✨
+    </button>
+
+  </section>
+
+  <!-- PAGE 6: FINAL WISH -->
+  <section class="page" id="page6">
+
+    <div class="emoji">🎆</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <h2>Stay Happy Always 💕</h2>
+
+    <p>
+      May this new year of your life bring beautiful
+      beginnings, endless smiles and magical moments.
+    </p>
+
+    <div class="emoji">❤️ 🥳 ❤️</div>
+
+    <button onclick="showPage(1)">
+      Watch Again ↻
+    </button>
+
+  </section>
+
+  <!-- MUSIC PLAYER -->
+  <div class="navigation">
+
+    <p>🎵 Your Birthday Song</p>
+
+    <audio controls id="birthdayMusic">
+      <!-- Song link will be connected later -->
+      Your browser does not support audio.
+    </audio>
+
+    <p class="small">
+      Press play to listen to your special song.
+    </p>
+
+  </div>
+
+  <p class="small">
+    Made with love, just for you ❤️
+  </p>
+
+</div>
+
+<script>
+
+function showPage(number) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number)
+    .classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+function openGift() {
+
+  document.getElementById("giftMessage")
+    .style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
