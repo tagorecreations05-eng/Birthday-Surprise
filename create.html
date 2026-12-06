@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Birthday Surprise ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffb6d9,#d8a5ff,#a98bff);
+  min-height: 100vh;
+  padding: 25px 12px;
+  color: #71356e;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: rgba(255,255,255,.94);
+  padding: 30px 22px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #793c8a40;
+}
+
+h1 {
+  text-align: center;
+  color: #a12d83;
+  margin-bottom: 10px;
+  font-family: Georgia,serif;
+}
+
+.subtitle {
+  text-align: center;
+  color: #89558a;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.section-title {
+  font-size: 19px;
+  color: #a12d83;
+  margin: 25px 0 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e1b4df;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #fffaff;
+  color: #673d68;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border: 2px solid #bd65bb;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.upload-box {
+  background: #fff2fb;
+  border: 2px dashed #d58acb;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 10px;
+}
+
+.upload-box input {
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+}
+
+.hint {
+  font-size: 12px;
+  color: #986d95;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+#photoCount, #songStatus {
+  font-size: 13px;
+  color: #923f88;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+#photoPreview {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+#photoPreview img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#ec5aa7,#9b55d8);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .9;
+}
+
+#result {
+  display: none;
+  background: #f1fff3;
+  color: #28723c;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+@media(max-width:480px) {
+  .container {
+    padding: 25px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>💗 Create Your Surprise 💗</h1>
+
+  <p class="subtitle">
+    Fill in the details and create a beautiful birthday
+    surprise for someone special!
+  </p>
+
+  <form id="birthdayForm">
+
+    <h2 class="section-title">💕 Birthday Details</h2>
+
+    <label>Birthday Person's Name *</label>
+    <input type="text" id="personName"
+      placeholder="Enter their name" required>
+
+    <label>Your Name *</label>
+    <input type="text" id="yourName"
+      placeholder="Enter your name" required>
+
+    <label>Birthday Date *</label>
+    <input type="date" id="birthdayDate" required>
+
+    <label>Your Relationship *</label>
+    <select id="relationship" required>
+      <option value="">Select relationship</option>
+      <option>Best Friend</option>
+      <option>Friend</option>
+      <option>Special Person</option>
+      <option>Partner</option>
+      <option>Family Member</option>
+      <option>Other</option>
+    </select>
+
+    <label>Special Birthday Message *</label>
+    <textarea id="message"
+      placeholder="Write something special for them..."
+      required></textarea>
+
+    <h2 class="section-title">📸 Upload Memories</h2>
+
+    <div class="upload-box">
+      <label>Select Your Photos (20–30)</label>
+
+      <input type="file" id="photos"
+        accept="image/*" multiple required>
+
+      <p class="hint">
+        Select minimum 20 and maximum 30 photos.
+      </p>
+
+      <div id="photoCount">
+        No photos selected.
+      </div>
+
+      <div id="photoPreview"></div>
+    </div>
+
+    <h2 class="section-title">🎵 Birthday Song</h2>
+
+    <div class="upload-box">
+      <label>Upload Your Favourite Song</label>
+
+      <input type="file" id="song"
+        accept="audio/*" required>
+
+      <p class="hint">
+        Select one MP3, WAV or other supported audio file.
+      </p>
+
+      <div id="songStatus">
+        No song selected.
+      </div>
+    </div>
+
+    <button type="submit">
+      Create My Birthday Surprise ❤️
+    </button>
+
+    <div id="result">
+      <strong>Great! Your form is ready. 🎉</strong>
+      <p>
+        Your details and selected files have been checked.
+        Next we will connect Google Drive to save them
+        and create your shareable birthday website.
+      </p>
+    </div>
+
+  </form>
+
+</div>
+
+<script>
+const photos = document.getElementById("photos");
+const song = document.getElementById("song");
+const photoCount = document.getElementById("photoCount");
+const songStatus = document.getElementById("songStatus");
+const preview = document.getElementById("photoPreview");
+
+let previewUrls = [];
+
+photos.addEventListener("change", function() {
+
+  previewUrls.forEach(url => URL.revokeObjectURL(url));
+  previewUrls = [];
+  preview.innerHTML = "";
+
+  const files = Array.from(this.files);
+
+  photoCount.textContent =
+    files.length + " photos selected.";
+
+  if (files.length < 20 || files.length > 30) {
+    photoCount.textContent =
+      "Please select between 20 and 30 photos.";
+    photoCount.style.color = "red";
+    return;
+  }
+
+  photoCount.style.color = "green";
+
+  files.forEach(file => {
+    if (!file.type.startsWith("image/")) return;
+
+    const url = URL.createObjectURL(file);
+    previewUrls.push(url);
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Selected birthday memory";
+
+    preview.appendChild(img);
+  });
+});
+
+song.addEventListener("change", function() {
+
+  if (this.files.length > 0) {
+    songStatus.textContent =
+      "Selected: " + this.files[0].name;
+    songStatus.style.color = "green";
+  } else {
+    songStatus.textContent = "No song selected.";
+  }
+});
+
+document.getElementById("birthdayForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const selectedPhotos = photos.files;
+  const selectedSong = song.files[0];
+
+  if (selectedPhotos.length < 20 ||
+      selectedPhotos.length > 30) {
+    alert("Please select 20 to 30 photos.");
+    return;
+  }
+
+  if (!selectedSong) {
+    alert("Please upload your birthday song.");
+    return;
+  }
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+</script>
+
+</body>
+</html>
