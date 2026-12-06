@@ -23,9 +23,9 @@ function createHeart() {
 
 setInterval(createHeart, 500);
 
-// Surprise button
+// Surprise button - Open Birthday Details Form
 surpriseBtn.addEventListener("click", function() {
-  popup.classList.add("show");
+    window.location.href = "create.html";
 });
 
 // Close popup
